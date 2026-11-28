@@ -131,4 +131,20 @@ describe('handleTranslate', () => {
       expect(result.blocks).toHaveLength(2); // the sentence and the table, paired with the English
     }
   });
+
+  it('translates into Hindi while preserving code blocks and inline code', async () => {
+    const hiProvider: TranslationProvider = {
+      id: 'sarvam',
+      translate: async r => ({ translatedText: r.targetLanguage === 'hi' ? `हिन्दी: ${r.text}` : r.text }),
+    };
+    const posted = await run({ text: INPUT, language: 'hi' }, hiProvider);
+    const result = posted.at(-1);
+
+    expect(result?.type).toBe('result');
+    if (result?.type === 'result') {
+      expect(result.markdown).toBe('हिन्दी: The `users` array is undefined.\n\n```js\nconst names = users.map(getName);\n```');
+      expect(result.html).toContain('<code>users</code>');
+      expect(result.html).toContain('const names = users.map(getName);');
+    }
+  });
 });

@@ -100,6 +100,7 @@
     "Q-value",
     "Q-table",
     "target network",
+    "sync rate",
     "policy network",
     "replay buffer",
     "experience replay",

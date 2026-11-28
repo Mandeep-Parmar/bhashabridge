@@ -207,5 +207,28 @@ describe('per-language renderings', () => {
 
     expect([...written].every(code => supported.has(code))).toBe(true);
   });
+
+  it('keeps unreviewed Hindi renderings in English while leaving reviewed Gujarati and Marathi active', async () => {
+    const domains = await loadGlossaryDomains(ROOT);
+    const defaults = combineDomains(domains, domains.filter(d => d.isDefault).map(d => d.id));
+    const agriculture = combineDomains(domains, ['agriculture']);
+
+    expect(promptGlossary(defaults, 'hi')).toEqual({});
+    expect(annotations(defaults, 'hi')).toEqual({});
+    expect(protectedTerms(defaults, 'hi')).toContain('inheritance');
+    expect(annotations(agriculture, 'hi')).toEqual({});
+    expect(annotations(agriculture, 'gu')).toHaveProperty('minimum support price');
+    expect(annotations(agriculture, 'mr')).toHaveProperty('minimum support price');
+  });
+
+  it('keeps the added technical terms protected in Hindi', async () => {
+    const domains = await loadGlossaryDomains(ROOT);
+    const defaults = combineDomains(domains, domains.filter(d => d.isDefault).map(d => d.id));
+    const protectedHi = protectedTerms(defaults, 'hi');
+
+    for (const term of ['calling function', 'hoisting', 'hoisted', 'quantifier', 'lazy quantifier', 'greedy quantifier', 'idempotent', 'sync rate', 'rendering', 're-rendering']) {
+      expect(protectedHi, term).toContain(term);
+    }
+  });
 });
 

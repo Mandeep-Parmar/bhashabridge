@@ -7,6 +7,7 @@
   "keep": [
     "variable",
     "function",
+    "calling function",
     "method",
     "parameter",
     "argument",
@@ -94,6 +95,8 @@
     "semaphore",
     "closure",
     "scope",
+    "hoisting",
+    "hoisted",
     "lambda",
     "higher-order function",
     "immutability",
@@ -116,6 +119,9 @@
     "garbage collection",
     "regex",
     "regular expression",
+    "quantifier",
+    "lazy quantifier",
+    "greedy quantifier",
     "IDE",
     "VS Code",
     "terminal",
@@ -170,6 +176,7 @@
   "translate": {
     "inheritance": {
       "gu": "અનુવંશિકતા (inheritance)",
+      "hi": "वंशानुक्रम (inheritance)",
       "reviewed": false,
       "note": "From the SDD example (anuvanshikta)."
     }

@@ -40,22 +40,38 @@
     "curriculum": {
       "gu": "અભ્યાસક્રમ",
       "mr": "अभ्यासक्रम",
-      "reviewed": true
+      "hi": "पाठ्यक्रम",
+      "reviewed": [
+        "gu",
+        "mr"
+      ]
     },
     "formative assessment": {
       "gu": "શીખતી વખતે થતું મૂલ્યાંકન",
       "mr": "निर्माणात्मक मूल्यमापन",
-      "reviewed": true
+      "hi": "सीखने के दौरान होने वाला मूल्यांकन",
+      "reviewed": [
+        "gu",
+        "mr"
+      ]
     },
     "summative assessment": {
       "gu": "અંતે થતું સમગ્ર મૂલ્યાંકન",
       "mr": "सारांश मूल्यमापन",
-      "reviewed": true
+      "hi": "सत्र के अंत में होने वाला समग्र मूल्यांकन",
+      "reviewed": [
+        "gu",
+        "mr"
+      ]
     },
     "learning outcome": {
       "gu": "શીખવાનું અપેક્ષિત પરિણામ",
       "mr": "अध्ययन निष्पत्ती",
-      "reviewed": true
+      "hi": "सीखने का अपेक्षित परिणाम",
+      "reviewed": [
+        "gu",
+        "mr"
+      ]
     }
   },
   "translate": {}
