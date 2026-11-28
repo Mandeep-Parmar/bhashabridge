@@ -53,7 +53,7 @@ describe('handleTranslate', () => {
   });
 
   it.each([
-    [{ text: INPUT, language: 'hi' }],
+    [{ text: INPUT, language: 'bn' }],
     [{ text: INPUT, language: 'ta' }],
     [{ text: 42, language: 'gu' }],
     [{ text: INPUT, language: undefined }],

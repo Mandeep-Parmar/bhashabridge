@@ -4,7 +4,7 @@
 
 **Read LLM explanations in your own language. Code stays in English. Understanding becomes local.**
 
-A VS Code extension that translates explanations from AI coding assistants into **Gujarati**, while keeping every line of code, variable name, and technical term exactly as it was.
+A VS Code extension that translates explanations from AI coding assistants into **Gujarati**, **Marathi**, and **Hindi**, while keeping every line of code, variable name, and technical term exactly as it was.
 
 ![Status](https://img.shields.io/badge/status-early%20preview-orange)
 ![Contributors welcome](https://img.shields.io/badge/contributors-welcome-brightgreen)
@@ -29,7 +29,7 @@ A VS Code extension that translates explanations from AI coding assistants into 
 
 **Install:** search for **BhashaBridge** in the VS Code Extensions view, or run `ext install SunilKapadia.bhashabridge` from the Quick Open box (Ctrl+P / Cmd+P). Then run **BhashaBridge: Set Sarvam API Key** (or use GitHub Copilot) and press **Ctrl+Alt+Shift+T** on any AI answer.
 
-**Status:** 0.1.0 preview. Help is very welcome, especially from Gujarati speakers, and from anyone who wants to [add their own language](docs/ADDING_A_LANGUAGE.md). See [Contributing](#contributing).
+**Status:** 0.1.0 preview. Help is very welcome, especially from Gujarati, Marathi, and Hindi speakers, and from anyone who wants to [add their own language](docs/ADDING_A_LANGUAGE.md). See [Contributing](#contributing).
 
 More detail: [the idea in simple words](docs/SIMPLE_EXPLANATION.md) · [technical overview](docs/TECHNICAL_OVERVIEW.md)
 
@@ -92,7 +92,9 @@ Because code is removed *before* translation, a model never gets the chance to "
 | Language | Code | Status |
 |---|---|---|
 | Gujarati | `gu` | Available (preview) |
-| Hindi, Kannada, Tamil, Telugu and others | | Not yet: [add your language](docs/ADDING_A_LANGUAGE.md) |
+| Marathi | `mr` | Available (preview) |
+| Hindi | `hi` | Available (preview) |
+| Kannada, Tamil, Telugu and others | | Not yet: [add your language](docs/ADDING_A_LANGUAGE.md) |
 
 | Provider | Status |
 |---|---|

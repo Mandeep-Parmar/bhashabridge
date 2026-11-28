@@ -17,7 +17,7 @@ class EchoProvider implements TranslationProvider {
 
 describe('TranslationProvider', () => {
   it('names the supported language', () => {
-    expect(LANGUAGE_NAMES).toEqual({ gu: 'Gujarati', mr: 'Marathi' });
+    expect(LANGUAGE_NAMES).toEqual({ gu: 'Gujarati', mr: 'Marathi', hi: 'Hindi' });
   });
 
   it('can be implemented and called through the interface alone', async () => {

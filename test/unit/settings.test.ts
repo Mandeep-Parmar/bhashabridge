@@ -17,7 +17,7 @@ describe('readSettings', () => {
   });
 
   it.each([
-    [{ defaultLanguage: 'hi' }],
+    [{ defaultLanguage: 'bn' }],
     [{ defaultLanguage: 'ta' }],
     [{ defaultLanguage: 42 }],
     [{ defaultProvider: 'gemini' }],

@@ -16,6 +16,7 @@ export interface Language {
 export const LANGUAGES = [
   { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી', script: 'Gujarati' },
   { code: 'mr', name: 'Marathi', nativeName: 'मराठी', script: 'Devanagari' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', script: 'Devanagari' },
 ] as const satisfies readonly Language[];
 
 export type TargetLanguage = (typeof LANGUAGES)[number]['code'];
