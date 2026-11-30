@@ -12,7 +12,7 @@ labels: translation-quality
 **What should it say?** (optional)
 
 
-**Language:** Gujarati
+**Language:** Gujarati / Marathi / Hindi
 **Provider:** Sarvam AI / VS Code model
 **BhashaBridge version:**
 

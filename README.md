@@ -4,7 +4,7 @@
 
 **Read LLM explanations in your own language. Code stays in English. Understanding becomes local.**
 
-A VS Code extension that translates explanations from AI coding assistants into **Gujarati**, while keeping every line of code, variable name, and technical term exactly as it was.
+A VS Code extension that translates explanations from AI coding assistants into **Gujarati**, **Marathi**, and **Hindi**, while keeping every line of code, variable name, and technical term exactly as it was.
 
 ![Status](https://img.shields.io/badge/status-early%20preview-orange)
 ![Contributors welcome](https://img.shields.io/badge/contributors-welcome-brightgreen)
@@ -29,7 +29,7 @@ A VS Code extension that translates explanations from AI coding assistants into 
 
 **Install:** search for **BhashaBridge** in the VS Code Extensions view, or run `ext install SunilKapadia.bhashabridge` from the Quick Open box (Ctrl+P / Cmd+P). Then run **BhashaBridge: Set Sarvam API Key** (or use GitHub Copilot) and press **Ctrl+Alt+Shift+T** on any AI answer.
 
-**Status:** 0.1.0 preview. Help is very welcome, especially from Gujarati speakers, and from anyone who wants to [add their own language](docs/ADDING_A_LANGUAGE.md). See [Contributing](#contributing).
+**Status:** 0.1.0 preview. Help is very welcome, especially from Gujarati, Marathi, and Hindi speakers, and from anyone who wants to [add their own language](docs/ADDING_A_LANGUAGE.md). See [Contributing](#contributing).
 
 More detail: [the idea in simple words](docs/SIMPLE_EXPLANATION.md) · [technical overview](docs/TECHNICAL_OVERVIEW.md)
 
@@ -92,7 +92,9 @@ Because code is removed *before* translation, a model never gets the chance to "
 | Language | Code | Status |
 |---|---|---|
 | Gujarati | `gu` | Available (preview) |
-| Hindi, Kannada, Tamil, Telugu and others | | Not yet: [add your language](docs/ADDING_A_LANGUAGE.md) |
+| Marathi | `mr` | Available (preview) |
+| Hindi | `hi` | Available (preview) |
+| Kannada, Tamil, Telugu and others | | Not yet: [add your language](docs/ADDING_A_LANGUAGE.md) |
 
 | Provider | Status |
 |---|---|
@@ -202,7 +204,7 @@ Pick domains with **BhashaBridge: Choose Glossary Domains**. Each term is treate
 
 **Your project's own terms:** run **BhashaBridge: Create Workspace Glossary** to add `.bhashabridge/glossary.json` to your project, in the same format. Use it for product names, internal acronyms and preferred translations. Its entries win over the built-in glossary, and edits apply to the next translation.
 
-Gujarati renderings are used only once a native speaker marks them `"reviewed": true`; until then the term stays in English. `npm run glossary:review` lists the ones still to check in [`docs/GLOSSARY_REVIEW.md`](docs/GLOSSARY_REVIEW.md). Think a term is handled badly? Open a pull request.
+Gujarati, Marathi, and Hindi renderings are used only once a native speaker marks them reviewed (`"reviewed": true` or listing the language code such as `["gu"]`); until then the term stays in English. `npm run glossary:review` lists the ones still to check in [`docs/GLOSSARY_REVIEW.md`](docs/GLOSSARY_REVIEW.md). Think a term is handled badly? Open a pull request.
 
 ## Roadmap
 
@@ -210,7 +212,7 @@ Gujarati renderings are used only once a native speaker marks them `"reviewed": 
 |---|---|
 | **0.1.0** | Sarvam AI, Gujarati, basic webview, 100-term glossary, Marketplace release |
 | **0.3.0** | IndicTrans2 and Gemini, streaming output, translation history, 300-term glossary |
-| **0.5.0** | More languages from contributors (Hindi, Kannada, Tamil, Telugu and others); context from the open file; glossary voting |
+| **0.5.0** | More languages from contributors (Kannada, Tamil, Telugu and others); context from the open file; glossary voting |
 | **1.0.0** | Full test coverage, terminal error translation, Continue.dev integration |
 | **Beyond** | Voice output, browser extension for ChatGPT and Claude, CLI version |
 

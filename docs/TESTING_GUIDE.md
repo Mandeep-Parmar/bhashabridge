@@ -1,6 +1,6 @@
 # BhashaBridge preview: testing guide
 
-Thank you for trying BhashaBridge before its public release. It translates AI coding explanations into **Gujarati** while keeping all code and technical terms in English. This is preview `0.1.0-preview.6`; things may break, and your feedback decides what gets fixed first.
+Thank you for trying BhashaBridge before its public release. It translates AI coding explanations into **Gujarati**, **Marathi**, and **Hindi** while keeping all code and technical terms in English. This is preview `0.1.0-preview.6`; things may break, and your feedback decides what gets fixed first.
 
 ## 1. Install (2 minutes)
 
@@ -48,7 +48,7 @@ Then try each of these and note anything odd:
 
 The most useful feedback:
 
-- **Did the Gujarati read naturally?** Score 1 (unusable) to 5 (reads like a native speaker wrote it).
+- **Did the Gujarati, Marathi, or Hindi read naturally?** Score 1 (unusable) to 5 (reads like a native speaker wrote it).
 - **Was any technical word translated that should have stayed English,** or the other way round?
 - **Did anything break?** The exact error message helps (never send your API key).
 - **What was confusing** the first time you used it?

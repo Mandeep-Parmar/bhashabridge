@@ -1,7 +1,7 @@
 {
   "name": "bhashabridge",
   "displayName": "BhashaBridge: AI Explanations in Indian Languages",
-  "description": "Read AI coding explanations from Copilot, ChatGPT and others in your own language, starting with Gujarati. Code, variable names and technical terms stay exactly as they are.",
+  "description": "Read AI coding explanations from Copilot, ChatGPT and others in your own language, starting with Gujarati, Marathi and Hindi. Code, variable names and technical terms stay exactly as they are.",
   "version": "0.1.3",
   "publisher": "SunilKapadia",
   "author": {
@@ -33,6 +33,8 @@
   ],
   "keywords": [
     "gujarati",
+    "marathi",
+    "hindi",
     "translation",
     "translate",
     "indian languages",
@@ -87,10 +89,14 @@
         "bhashabridge.defaultLanguage": {
           "type": "string",
           "enum": [
-            "gu", "mr"
+            "gu",
+            "mr",
+            "hi"
           ],
           "enumItemLabels": [
-            "Gujarati", "Marathi"
+            "Gujarati",
+            "Marathi",
+            "Hindi"
           ],
           "default": "gu",
           "description": "Language the BhashaBridge panel translates into when it opens."
@@ -252,7 +258,7 @@
         "id": "bhashabridge.chat",
         "name": "bhashabridge",
         "fullName": "BhashaBridge",
-        "description": "Answer or translate in Gujarati, with code kept in English",
+        "description": "Answer or translate in Gujarati, Marathi or Hindi, with code kept in English",
         "isSticky": true,
         "commands": [
           {

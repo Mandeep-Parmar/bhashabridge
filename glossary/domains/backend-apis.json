@@ -41,6 +41,7 @@
     "throttling",
     "pagination",
     "idempotency",
+    "idempotent",
     "middleware",
     "router",
     "controller",

@@ -51,6 +51,13 @@ describe('protectTerms', () => {
     expect(restoreTerms(translated, result.placeholders)).toBe('arrayને ભરો.');
   });
 
+  it('restores tokens accurately in Hindi prose with postpositions and danda', () => {
+    const result = protectTerms('Fill the array.', KEEP);
+    const translated = `${[...result.placeholders.keys()][0]} में डेटा भरें।`;
+
+    expect(restoreTerms(translated, result.placeholders)).toBe('array में डेटा भरें।');
+  });
+
   it('leaves text alone when there are no terms', () => {
     expect(protectTerms('Nothing to do here.', [])).toEqual({ text: 'Nothing to do here.', placeholders: new Map() });
   });
@@ -89,6 +96,14 @@ describe('annotateFirstUse', () => {
 
   it('never touches placeholders and leaves texts without the term alone', () => {
     expect(annotateFirstUse(['SKIP_001 here.', 'nothing'], { ledger: 'ખાતાવહી' })).toEqual(['SKIP_001 here.', 'nothing']);
+  });
+
+  it('adds Hindi annotations on first use only without nested parentheses', () => {
+    const texts = ['नया ledger देखें।', 'पुराना ledger भी मिलान करें।'];
+    const annotated = annotateFirstUse(texts, { ledger: 'बहीखाता' });
+
+    expect(annotated).toEqual(['नया ledger (बहीखाता) देखें।', 'पुराना ledger भी मिलान करें।']);
+    expect(annotated[0]).not.toMatch(/\([^)]*\([^)]*\)/);
   });
 });
 

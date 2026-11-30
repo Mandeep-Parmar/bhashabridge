@@ -147,8 +147,8 @@ describe('parseDomain', () => {
     [{ ...valid, keep: ['ok', ''] }, '"keep"'],
     [{ ...valid, annotate: { ledger: { reviewed: true } } }, 'needs text in at least one language'],
     [{ ...valid, annotate: { ledger: { gu: '  ' } } }, 'needs "gu" text'],
-    [{ ...valid, annotate: { ledger: { gu: 'ખાતાવહી', hi: 'बहीखाता' } } }, '"hi" is not a language BhashaBridge knows'],
-    [{ ...valid, annotate: { ledger: { gu: 'ખાતાવહી', reviewed: ['gu', 'hi'] } } }, '"reviewed" must be true, false, or a list'],
+    [{ ...valid, annotate: { ledger: { gu: 'ખાતાવહી', bn: 'বইখাতা' } } }, '"bn" is not a language BhashaBridge knows'],
+    [{ ...valid, annotate: { ledger: { gu: 'ખાતાવહી', reviewed: ['gu', 'bn'] } } }, '"reviewed" must be true, false, or a list'],
     [{ ...valid, translate: { x: { gu: 'a', reviewed: 'no' } } }, '"reviewed"'],
   ])('names the problem in a bad file %#', (data, message) => {
     expect(() => parseDomain(data, 'x.json')).toThrow(GlossaryError);
@@ -206,6 +206,29 @@ describe('per-language renderings', () => {
     const supported = new Set<string>(LANGUAGES.map(language => language.code));
 
     expect([...written].every(code => supported.has(code))).toBe(true);
+  });
+
+  it('keeps unreviewed Hindi renderings in English while leaving reviewed Gujarati and Marathi active', async () => {
+    const domains = await loadGlossaryDomains(ROOT);
+    const defaults = combineDomains(domains, domains.filter(d => d.isDefault).map(d => d.id));
+    const agriculture = combineDomains(domains, ['agriculture']);
+
+    expect(promptGlossary(defaults, 'hi')).toEqual({});
+    expect(annotations(defaults, 'hi')).toEqual({});
+    expect(protectedTerms(defaults, 'hi')).toContain('inheritance');
+    expect(annotations(agriculture, 'hi')).toEqual({});
+    expect(annotations(agriculture, 'gu')).toHaveProperty('minimum support price');
+    expect(annotations(agriculture, 'mr')).toHaveProperty('minimum support price');
+  });
+
+  it('keeps the added technical terms protected in Hindi', async () => {
+    const domains = await loadGlossaryDomains(ROOT);
+    const defaults = combineDomains(domains, domains.filter(d => d.isDefault).map(d => d.id));
+    const protectedHi = protectedTerms(defaults, 'hi');
+
+    for (const term of ['calling function', 'hoisting', 'hoisted', 'quantifier', 'lazy quantifier', 'greedy quantifier', 'idempotent', 'sync rate', 'rendering', 're-rendering']) {
+      expect(protectedHi, term).toContain(term);
+    }
   });
 });
 

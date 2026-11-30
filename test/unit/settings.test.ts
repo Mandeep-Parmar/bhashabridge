@@ -10,6 +10,14 @@ describe('readSettings', () => {
       defaultLanguage: 'gu',
       defaultProvider: 'sarvam',
     });
+    expect(readSettings(from({ defaultLanguage: 'mr', defaultProvider: 'sarvam' }), PROVIDERS)).toEqual({
+      defaultLanguage: 'mr',
+      defaultProvider: 'sarvam',
+    });
+    expect(readSettings(from({ defaultLanguage: 'hi', defaultProvider: 'sarvam' }), PROVIDERS)).toEqual({
+      defaultLanguage: 'hi',
+      defaultProvider: 'sarvam',
+    });
   });
 
   it('uses Gujarati and Sarvam when nothing is set', () => {
@@ -17,7 +25,7 @@ describe('readSettings', () => {
   });
 
   it.each([
-    [{ defaultLanguage: 'hi' }],
+    [{ defaultLanguage: 'bn' }],
     [{ defaultLanguage: 'ta' }],
     [{ defaultLanguage: 42 }],
     [{ defaultProvider: 'gemini' }],
